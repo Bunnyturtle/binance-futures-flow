@@ -31,6 +31,7 @@ import { loadPublicFuturesCatalog } from "./BinancePublicClient";
 import AttentionRadar from "./AttentionRadar";
 import type { BinanceRadarCandidate } from "../../lib/binance-radar";
 import styles from "./BinanceDashboard.module.css";
+import { CHARTLAB_PATH } from "../../lib/chartlab-link";
 
 const SLOT_COUNT = 12;
 const LEGACY_STORAGE_KEY = "binance-futures-chart-wall-v1";
@@ -1579,6 +1580,14 @@ export function BinanceDashboard() {
           </div>
         </div>
         <div className={styles.headerControls}>
+          <a
+            className={styles.chartLabLink}
+            href={CHARTLAB_PATH}
+            title="작도 차트 (그리기 도구 · 지표 · 분할 레이아웃)"
+          >
+            <span className={styles.themeGlyph} aria-hidden="true">✎</span>
+            <span className={styles.themeLabel}>CHART</span>
+          </a>
           <button type="button" className={styles.themeToggle} onClick={switchTheme}>
             <span className={styles.themeGlyph} aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
             <span className={styles.themeLabel}>{theme === "dark" ? "LIGHT" : "DARK"}</span>

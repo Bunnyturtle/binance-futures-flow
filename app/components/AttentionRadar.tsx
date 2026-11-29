@@ -14,6 +14,7 @@ import {
 } from "../../lib/binance-radar";
 import { loadPublicFuturesRadar } from "./BinancePublicClient";
 import styles from "./AttentionRadar.module.css";
+import { chartLabHref } from "../../lib/chartlab-link";
 
 const RADAR_REFRESH_MS = 15 * 60_000;
 const RADAR_REQUEST_TIMEOUT_MS = 12_000;
@@ -475,6 +476,7 @@ export function AttentionRadar({ active, onSelectCandidate }: AttentionRadarProp
                 >
                   <td><span className={styles.rank}>{String(item.rank).padStart(2, "0")}</span></td>
                   <td>
+                    <div className={styles.symbolRow}>
                     <button
                       type="button"
                       className={styles.symbolCell}
@@ -488,6 +490,15 @@ export function AttentionRadar({ active, onSelectCandidate }: AttentionRadarProp
                         <small>{item.symbol} · {priceText(item.lastPrice)}</small>
                       </div>
                     </button>
+                    <a
+                      className={styles.chartLabLink}
+                      href={chartLabHref(item.symbol)}
+                      title="작도 차트에서 열기"
+                      aria-label={`${item.name || `${item.baseAsset}/USDT`} 작도 차트에서 열기`}
+                    >
+                      ↗
+                    </a>
+                    </div>
                   </td>
                   <td>
                     <span className={styles.valueStack}>

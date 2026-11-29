@@ -272,6 +272,38 @@
   cursor: pointer;
 }
 
+.symbolRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chartLabLink {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: var(--muted, #8792a5);
+  border: 1px solid var(--line, rgba(160, 177, 204, 0.13));
+  border-radius: 7px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.chartLabLink:hover {
+  color: var(--accent-strong, #ffd322);
+  border-color: rgba(var(--accent-rgb, 247, 198, 0), 0.42);
+  background: rgba(var(--accent-rgb, 247, 198, 0), 0.1);
+}
+
+.chartLabLink:focus-visible {
+  outline: 2px solid var(--accent, #f7c600);
+  outline-offset: 2px;
+}
+
 .symbolCell:focus-visible {
   outline: 2px solid var(--accent, #f7c600);
   outline-offset: 3px;

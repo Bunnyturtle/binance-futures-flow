@@ -7,6 +7,7 @@ import CandlestickChart, {
 } from "./CandlestickChart";
 import { loadPublicFuturesChartSeries } from "./BinancePublicClient";
 import styles from "./MultiChartWorkspace.module.css";
+import { chartLabHref } from "../../lib/chartlab-link";
 
 export type MultiChartCandidate = {
   symbol: string;
@@ -964,6 +965,14 @@ export function MultiChartWorkspace({
               >
                 {baseSymbol(symbol)}/USDT
               </button>
+              <a
+                className={styles.chartLabLink}
+                href={chartLabHref(symbol, slotTimeframe)}
+                title="작도 차트에서 열기 (그리기 도구 · 지표)"
+                aria-label={`${baseSymbol(symbol)}/USDT ${candleLabel} 작도 차트에서 열기`}
+              >
+                차트 ↗
+              </a>
               <button
                 type="button"
                 className={styles.chartBody}
