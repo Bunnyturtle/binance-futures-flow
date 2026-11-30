@@ -965,18 +965,12 @@ export function MultiChartWorkspace({
               >
                 {baseSymbol(symbol)}/USDT
               </button>
-              <a
-                className={styles.chartLabLink}
-                href={chartLabHref(symbol, slotTimeframe)}
-                title="작도 차트에서 열기 (그리기 도구 · 지표)"
-                aria-label={`${baseSymbol(symbol)}/USDT ${candleLabel} 작도 차트에서 열기`}
-              >
-                차트 ↗
-              </a>
               <button
                 type="button"
                 className={styles.chartBody}
-                aria-label={`${name} ${candleLabel} 차트 선택`}
+                title="두 번 클릭하면 작도 차트로 이동"
+                onDoubleClick={() => window.location.assign(chartLabHref(symbol, slotTimeframe))}
+                aria-label={`${name} ${candleLabel} 차트 선택 (두 번 클릭하면 작도 차트로 이동)`}
                 onClick={() => onSelectSlot(index)}
               >
                 <CandlestickChart
