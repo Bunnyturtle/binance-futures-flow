@@ -968,9 +968,9 @@ export function MultiChartWorkspace({
               <button
                 type="button"
                 className={styles.chartBody}
-                title="두 번 클릭하면 작도 차트로 이동"
-                onDoubleClick={() => window.location.assign(chartLabHref(symbol, slotTimeframe))}
-                aria-label={`${name} ${candleLabel} 차트 선택 (두 번 클릭하면 작도 차트로 이동)`}
+                title="두 번 클릭하면 작도 차트를 새 창으로 열기"
+                onDoubleClick={() => window.open(chartLabHref(symbol, slotTimeframe), "_blank")}
+                aria-label={`${name} ${candleLabel} 차트 선택 (두 번 클릭하면 작도 차트를 새 창으로 열기)`}
                 onClick={() => onSelectSlot(index)}
               >
                 <CandlestickChart
